@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>CompetitiveSpire</AssemblyName>
+    <RootNamespace>CompetitiveSpire</RootNamespace>
+
+    <!--
+      UPDATE THIS PATH to match your Steam install location.
+      Default Steam path on Windows:
+        C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2
+    -->
+    <Sts2Dir>C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</Sts2Dir>
+    <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
+    <ModsOutputDir>$(Sts2Dir)\mods\CompetitiveSpire</ModsOutputDir>
+  </PropertyGroup>
+
+  <!-- Reference the game's DLL so we can call into STS2 internals -->
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Godot's C# API surface — also ships with the game -->
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2DataDir)\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- NuGet: Harmony for patching game methods at runtime -->
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.3.3" />
+  </ItemGroup>
+
+  <!--
+    After a successful build, auto-copy the DLL + manifest into the game's mods folder.
+    This means you can just hit Build in your IDE and then launch the game — no manual copying.
+  -->
+  <Target Name="CopyToMods" AfterTargets="Build">
+    <MakeDir Directories="$(ModsOutputDir)" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(ModsOutputDir)" />
+    <Copy SourceFiles="mods\CompetitiveSpire\mod_manifest.json" DestinationFolder="$(ModsOutputDir)" />
+    <Message Text="✔ Copied CompetitiveSpire to $(ModsOutputDir)" Importance="high" />
+  </Target>
+
+</Project>

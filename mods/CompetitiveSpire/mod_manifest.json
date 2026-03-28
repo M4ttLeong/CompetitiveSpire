@@ -1,0 +1,11 @@
+{
+  "id": "CompetitiveSpire",
+  "name": "Competitive Spire",
+  "author": "mattl",
+  "description": "PvP competitive mode for Slay the Spire 2. Race your friends to the top!",
+  "version": "v0.1.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": true
+}
